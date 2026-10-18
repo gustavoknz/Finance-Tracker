@@ -17,7 +17,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -51,6 +53,7 @@ fun RateItem(
             .fillMaxWidth()
             .semantics(mergeDescendants = true) {
                 contentDescription = description
+                role = Role.Button
             }
             .testTag(ExchangeRateTestTags.rateItem(uiModel.code)),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
@@ -63,6 +66,7 @@ fun RateItem(
                 onClick = onTogglePin,
                 modifier = Modifier.semantics {
                     contentDescription = pinDescription
+                    role = Role.Button
                 }.testTag(ExchangeRateTestTags.pinButton(uiModel.code))
             ) {
                 Icon(

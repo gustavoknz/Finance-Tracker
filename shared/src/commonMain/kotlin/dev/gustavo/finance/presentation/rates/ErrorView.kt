@@ -13,6 +13,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import dev.gustavo.finance.domain.util.DataError
@@ -51,12 +55,15 @@ fun ErrorView(
             text = message,
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.error,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
+            modifier = Modifier.semantics { heading() }
         )
         Spacer(modifier = Modifier.height(Spacing.medium))
         Button(
             onClick = onRetry,
-            modifier = Modifier.testTag(ExchangeRateTestTags.RETRY_BUTTON)
+            modifier = Modifier
+                .semantics { role = Role.Button }
+                .testTag(ExchangeRateTestTags.RETRY_BUTTON)
         ) {
             Text(stringResource(Res.string.retry_button))
         }
